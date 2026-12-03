@@ -1,13 +1,9 @@
-
-[submodule "riscv-tests"]
-	path = riscv-tests
+[submodule "third_party/riscv-tests"]
+	path = third_party/riscv-tests
 	url = https://github.com/riscv-software-src/riscv-tests.git
-[submodule "coremark"]
-	path = coremark
+[submodule "third_party/coremark"]
+	path = third_party/coremark
 	url = https://github.com/eembc/coremark.git
-[submodule "free-rtos-kernel"]
-	path = free-rtos-kernel
+[submodule "third_party/freertos-kernel"]
+	path = third_party/freertos-kernel
 	url = https://github.com/FreeRTOS/FreeRTOS-Kernel.git
-[submodule "free-rtos-posix"]
-	path = free-rtos-posix
-	url = https://github.com/FreeRTOS/Lab-Project-FreeRTOS-POSIX.git
