@@ -62,7 +62,7 @@ build.
 | `kernels`   | `kernel-<directory>`        | `kernels/`                                     | checksum of every iteration matches         |
 | `coremark`  | `coremark`                  | `third_party/coremark` + `ports/coremark`      | list/matrix/state CRCs match                |
 | `dhrystone` | `dhrystone`                 | `third_party/riscv-tests/benchmarks/dhrystone` | final global values match                   |
-| `freertos`  | `freertos`                  | `third_party/freertos-kernel` + `ports/freertos` | 16 queue messages and at least 4 timer ticks |
+| `freertos`  | `freertos`                  | `third_party/freertos-kernel` + `ports/freertos` | 16 queue messages, at least 4 timer ticks; UART interrupts are acknowledged |
 | `rom`       | `rom`, `bin/rom.bin`        | `ld/rom.S` of the core                         | boot loader, no self check                  |
 
 The ISA suites follow the `ARCH` string:
@@ -126,29 +126,29 @@ other programs are linked with the startup file and linker script of the core.
 
 ## Use from a CPU repository
 
-The core's Makefile exports `BASEDIR`, `RISCV`, `ARCH` and `ABI`, so one line
-builds everything:
+The rv-* cores keep their start-up files in `sw/` and all generated files in
+`build/`. Their Makefile exports `RISCV`, `ARCH` and `ABI` and calls:
 
 ```
-compile:
-	$(MAKE) -C benchmark
+programs:
+	$(MAKE) -C benchmark LD_DIR=$(BASEDIR)/sw OUT_DIR=$(BASEDIR)/build
 ```
 
-Files the core provides in `$(BASEDIR)/ld/`:
+Files the core provides in `LD_DIR`:
 
 | File        | Used by                     | Contract                                                        |
 |-------------|-----------------------------|-----------------------------------------------------------------|
-| `startup.S` | kernels, CoreMark, Dhrystone | sets `sp`, copies sections, calls `main`, then `tail exit`     |
+| `startup.S` | kernels, CoreMark, Dhrystone | sets `sp`, copies `.text` to code memory and `.rodata` to `.bss` to data memory, calls `main`, then `tail exit` |
 | `crt.S`     | FreeRTOS                    | sets `mtvec` to `freertos_risc_v_trap_handler`, then as above   |
 | `linker.ld` | all C programs              | provides `_end`, `_stack`, `__freertos_irq_stack_top`, `.tohost` |
 | `rom.S`, `rom.ld` | `rom`                 | boot loader, may include `encoding.h`                           |
 
-Files written to the core:
+Files written to `OUT_DIR`:
 
 ```
-$(BASEDIR)/riscv/<name>.riscv   ELF of every program
-$(BASEDIR)/dump/<name>.dump     disassembly (objdump -M numeric --disassemble-all)
-$(BASEDIR)/bin/rom.bin          raw image of the boot loader
+riscv/<name>.riscv   ELF of every program
+dump/<name>.dump     disassembly (objdump -M numeric --disassemble-all)
+bin/rom.bin          raw image of the boot loader
 ```
 
 The prefixes of the output names can be used with the cores' `PROGRAM`

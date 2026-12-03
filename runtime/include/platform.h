@@ -14,6 +14,9 @@
 #define UART_RX_ADDR    0x01000010UL
 #endif
 
+#define UART_TX_IRQ_ADDR (UART_TX_ADDR + 8)
+#define UART_RX_IRQ_ADDR (UART_RX_ADDR + 8)
+
 #ifndef CLINT_BASE
 #define CLINT_BASE      0x02000000UL
 #endif

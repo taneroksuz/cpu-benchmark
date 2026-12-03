@@ -16,6 +16,7 @@ static uint8_t queue_storage[4 * sizeof(uint32_t)];
 static QueueHandle_t queue;
 
 static volatile uint32_t switches;
+static volatile uint32_t external_irqs;
 
 void freertos_assert(const char *file, int line)
 {
@@ -28,6 +29,14 @@ void vApplicationStackOverflowHook(TaskHandle_t task, char *name)
   (void)task;
   printf("stack overflow: %s\n", name);
   exit(4);
+}
+
+void freertos_risc_v_application_interrupt_handler(void)
+{
+  volatile uint32_t *rx_irq = (volatile uint32_t *)UART_RX_IRQ_ADDR;
+  *rx_irq = 0;
+  (void)*rx_irq;
+  external_irqs++;
 }
 
 void vApplicationGetIdleTaskMemory(StaticTask_t **tcb, StackType_t **stack,
@@ -72,6 +81,7 @@ static void consumer(void *arg)
   printf("%-12s: %u\n", "messages", (unsigned)switches);
   printf("%-12s: %u\n", "sum", (unsigned)sum);
   printf("%-12s: %u\n", "ticks", (unsigned)ticks);
+  printf("%-12s: %u\n", "external irq", (unsigned)external_irqs);
   printf("%-12s: %llu\n", "cycles", (unsigned long long)cycles);
   printf("%-12s: %s\n", "result", pass ? "PASS" : "FAIL");
 
