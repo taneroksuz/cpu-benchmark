@@ -159,7 +159,7 @@ All programs end by writing `(code << 1) | 1` to the address of the symbol
 `tohost`, the convention of riscv-tests. The testbench prints this value, so
 **1 means pass** for every program; any other value is a failure.
 
-Console output goes to the UART transmit register at `0x01000000`. Time is
+Console output goes to the UART data register at `0x01000000`. Time is
 measured with `mcycle`/`minstret` and with the CLINT `mtime` register at
 `0x0200BFF8`. Both addresses are in `runtime/include/platform.h`.
 

@@ -33,7 +33,7 @@ void vApplicationStackOverflowHook(TaskHandle_t task, char *name)
 
 void freertos_risc_v_application_interrupt_handler(void)
 {
-  volatile uint32_t *rx_irq = (volatile uint32_t *)UART_RX_IRQ_ADDR;
+  volatile uint32_t *rx_irq = (volatile uint32_t *)UART_IRQ_ADDR;
   *rx_irq = 0;
   (void)*rx_irq;
   external_irqs++;

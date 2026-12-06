@@ -11,7 +11,7 @@ typedef struct {
 
 static void uart_put(char c)
 {
-  *(volatile uint8_t *)UART_TX_ADDR = (uint8_t)c;
+  *(volatile uint8_t *)UART_DATA_ADDR = (uint8_t)c;
 }
 
 static void emit(sink_t *s, char c)

@@ -3,19 +3,14 @@
 
 /*
  * SoC memory map shared by the rv-* cores. Every value can be overridden
- * from the command line (e.g. EXTRA_CFLAGS=-DUART_TX_ADDR=0x...).
+ * from the command line (e.g. EXTRA_CFLAGS=-DUART_DATA_ADDR=0x...).
  */
 
-#ifndef UART_TX_ADDR
-#define UART_TX_ADDR    0x01000000UL
+#ifndef UART_DATA_ADDR
+#define UART_DATA_ADDR  0x01000000UL
 #endif
 
-#ifndef UART_RX_ADDR
-#define UART_RX_ADDR    0x01000010UL
-#endif
-
-#define UART_TX_IRQ_ADDR (UART_TX_ADDR + 8)
-#define UART_RX_IRQ_ADDR (UART_RX_ADDR + 8)
+#define UART_IRQ_ADDR   (UART_DATA_ADDR + 4)
 
 #ifndef CLINT_BASE
 #define CLINT_BASE      0x02000000UL

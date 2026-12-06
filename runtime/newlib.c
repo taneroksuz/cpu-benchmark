@@ -32,7 +32,7 @@ int _write(int fd, const void *buf, size_t len)
   const char *p = buf;
   (void)fd;
   for (size_t i = 0; i < len; i++)
-    *(volatile uint8_t *)UART_TX_ADDR = (uint8_t)p[i];
+    *(volatile uint8_t *)UART_DATA_ADDR = (uint8_t)p[i];
   return (int)len;
 }
 
@@ -41,7 +41,7 @@ int _read(int fd, void *buf, size_t len)
   char *p = buf;
   (void)fd;
   for (size_t i = 0; i < len; i++) {
-    p[i] = (char)*(volatile uint8_t *)UART_RX_ADDR;
+    p[i] = (char)*(volatile uint8_t *)UART_DATA_ADDR;
     if (p[i] == '\n')
       return (int)i + 1;
   }
