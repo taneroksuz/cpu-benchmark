@@ -19,7 +19,7 @@ cpu-benchmark/
 ├── runtime/                  bare-metal runtime linked into every C program
 │   ├── include/
 │   │   ├── encoding.h        CSR bit fields and csr access macros (also used by the cores' ld/*.S)
-│   │   ├── platform.h        SoC memory map: UART, CLINT/mtime, clock frequencies
+│   │   ├── platform.h        SoC memory map: console UART, CLIC, CLINT/mtime, clock frequencies
 │   │   ├── counters.h        mcycle, minstret and mtime readers (RV32 and RV64)
 │   │   └── runtime.h         printf, exit, perf_t, report(), lcg_next()
 │   ├── print.c               printf/puts/putchar/snprintf over the UART
@@ -62,7 +62,7 @@ build.
 | `kernels`   | `kernel-<directory>`        | `kernels/`                                     | checksum of every iteration matches         |
 | `coremark`  | `coremark`                  | `third_party/coremark` + `ports/coremark`      | list/matrix/state CRCs match                |
 | `dhrystone` | `dhrystone`                 | `third_party/riscv-tests/benchmarks/dhrystone` | final global values match                   |
-| `freertos`  | `freertos`                  | `third_party/freertos-kernel` + `ports/freertos` | 16 queue messages, at least 4 timer ticks; UART interrupts are acknowledged |
+| `freertos`  | `freertos`                  | `third_party/freertos-kernel` + `ports/freertos` | 16 queue messages, at least 4 timer ticks; external interrupts are claimed and completed at the CLIC |
 | `rom`       | `rom`, `bin/rom.bin`        | `ld/rom.S` of the core                         | boot loader, no self check                  |
 
 The ISA suites follow the `ARCH` string:
@@ -159,7 +159,7 @@ All programs end by writing `(code << 1) | 1` to the address of the symbol
 `tohost`, the convention of riscv-tests. The testbench prints this value, so
 **1 means pass** for every program; any other value is a failure.
 
-Console output goes to the UART data register at `0x01000000`. Time is
+Console output goes to the data register of the console UART at `0x03001000`. Time is
 measured with `mcycle`/`minstret` and with the CLINT `mtime` register at
 `0x0200BFF8`. Both addresses are in `runtime/include/platform.h`.
 

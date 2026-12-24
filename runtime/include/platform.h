@@ -7,10 +7,16 @@
  */
 
 #ifndef UART_DATA_ADDR
-#define UART_DATA_ADDR  0x01000000UL
+#define UART_DATA_ADDR  0x03001000UL
 #endif
 
-#define UART_IRQ_ADDR   (UART_DATA_ADDR + 4)
+#define UART_STATUS_ADDR (UART_DATA_ADDR + 4)
+
+#ifndef CLIC_BASE
+#define CLIC_BASE       0x02010000UL
+#endif
+
+#define CLIC_CLAIM_ADDR (CLIC_BASE + 0x0CUL)
 
 #ifndef CLINT_BASE
 #define CLINT_BASE      0x02000000UL
